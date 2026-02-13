@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            color: #ff4d6d;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hi, Gabriel</h1>
+    <p>Mika has something for you</p>
+    <button onclick="showMessage()">Click</button>
+
+    <div id="message">
+        <p>Aku cuman mau bilang.</p>
+        <p>Aku bersyukur banget punya kamu.</p>
+        <p>Semoga kita bareng terus ya.</p>
+        <p>Selamat hari Valentine sayang.</p>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
