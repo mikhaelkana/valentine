@@ -1,128 +1,160 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<title>Selamat Hari Valentine Biyel ^-^</title>
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-  overflow: hidden;
-}
-
-h1 {
-  margin-top: 40px;
-  color: white;
-}
-
-#gameArea {
-  position: relative;
-  width: 100%;
-  height: 60vh;
-}
-
-.heart {
-  position: absolute;
-  font-size: 30px;
-  cursor: pointer;
-  animation: float 4s linear infinite;
-}
-
-@keyframes float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-600px); }
-}
-
-#messageBox {
-  display: none;
-  background: rgba(255,255,255,0.9);
-  padding: 30px;
-  border-radius: 20px;
-  width: 80%;
-  max-width: 400px;
-  margin: 20px auto;
-}
-
-button {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 20px;
-  background: #ff4b6e;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #ff1e4d;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Kenangan Cinta Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #FFF8DC, #FFB6C1);
+            color: #8B0000;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+            margin-bottom: 100px;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .landing {
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .btn {
+            background: #8B0000;
+            color: #FFF8DC;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #FFB6C1;
+        }
+        .card {
+            background: rgba(255, 248, 220, 0.8);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .surprise {
+            display: none;
+            text-align: center;
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FFB6C1;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            0% { top: -10px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div class="section landing visible">
+            <h1>✨ Ada Sesuatu Khusus untukmu ✨</h1>
+            <p>Aku buat ruang kecil ini hanya untukmu. Mari masuk dan lihat apa yang aku siapkan...</p>
+            <button class="btn" onclick="nextSection(1)">Masuk</button>
+        </div>
 
-<h1>Catch 10 Hearts</h1>
+        <!-- Section 1: Perjalanan Cinta -->
+        <div class="section" id="section1">
+            <h2>Perjalanan Cinta Kita</h2>
+            <p>Ingat ya, pertama kali kita ketemu di kafe itu? Kamu pesan kopi pahit, aku yang manis. Sekarang, kita sudah jalanin berapa ribu kopi bareng. Dari kenalan singkat jadi teman, lalu jadi segalanya. Terima kasih sudah ada di setiap langkah.</p>
+            <div class="card">Tahun lalu: Jalan-jalan pertama kita, hujan deras tapi kita ketawa-ketawa.</div>
+            <div class="card">Bulan ini: Kamu bikin sarapan spesial buat aku. Hal kecil yang bikin hari lebih manis.</div>
+        </div>
 
-<div id="gameArea"></div>
+        <!-- Section 2: Momen Bermakna -->
+        <div class="section" id="section2">
+            <h2>Momen-Momen Bermakna</h2>
+            <p>Hal-hal kecil yang bikin hidup lebih berwarna. Nonton film sambil makan popcorn, atau jalan-jalan hujan tanpa payung. Dan ingat waktu aku salah masak, kamu masih bilang enak? Kamu memang terlalu baik hati. Haha, nostalgia banget ya.</p>
+            <div class="card" onclick="flipCard(this)">Klik untuk kenangan lucu!</div>
+        </div>
 
-<div id="messageBox">
-  <h2>Happy Valentine 💖</h2>
-  <p>
-    You make my world brighter every day,<br>
-    thank you for being my favorite person. ♡
-  </p>
-  <button onclick="playMusic()">Play Music 🎵</button>
-</div>
+        <!-- Section 3: Hal-Hal yang Aku Sukai -->
+        <div class="section" id="section3">
+            <h2>Hal-Hal yang Aku Sukai darimu</h2>
+            <p>Aku suka cara kamu tertawa keras pas nonton komedi, atau diam-diam peduli sama keluargaku. Kamu bikin hari-hariku lebih hangat. Dan ya, aku suka banget cara kamu bilang 'sayang' dengan suara lembut itu.</p>
+            <div class="card">Sukanya: Senyum kamu yang bikin dunia terasa lebih cerah.</div>
+        </div>
 
-<audio id="bgMusic" loop>
-  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
-</audio>
+        <!-- Surprise Section -->
+        <div class="section surprise" id="surprise">
+            <h2>🎉 Surprise! 🎉</h2>
+            <p>Aku nggak bisa bayangin hidup tanpa kamu. Kamu bikin aku jadi orang yang lebih baik. Semoga tahun depan kita bisa jalan-jalan ke pantai impianmu, atau cuma duduk-duduk sambil ngobrol sampai pagi. Terima kasih sudah jadi bagian hidupku, sayang. Aku cinta kamu lebih dari kata-kata bisa ungkapin.</p>
+        </div>
 
-<script>
-let score = 0;
-const gameArea = document.getElementById("gameArea");
+        <footer>
+            <p>Ini hadiahku untukmu, yang nggak bisa dibungkus kertas, tapi bisa dikenang selamanya. Happy Valentine! ❤️</p>
+        </footer>
+    </div>
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.classList.add("heart");
-  heart.innerHTML = "💖";
-  heart.style.left = Math.random() * window.innerWidth + "px";
-  heart.style.top = "80vh";
+    <script>
+        let currentSection = 0;
+        const sections = document.querySelectorAll('.section');
 
-  heart.onclick = function() {
-    score++;
-    heart.remove();
-    if (score >= 10) {
-      endGame();
-    }
-  };
+        function nextSection(index) {
+            sections[currentSection].classList.remove('visible');
+            currentSection = index;
+            sections[currentSection].classList.add('visible');
+        }
 
-  gameArea.appendChild(heart);
+        // Scroll to reveal sections
+        window.addEventListener('scroll', () => {
+            sections.forEach((section, index) => {
+                if (index > 0 && section.getBoundingClientRect().top < window.innerHeight * 0.8) {
+                    section.classList.add('visible');
+                }
+            });
+            // Reveal surprise on scroll to bottom
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+                document.getElementById('surprise').style.display = 'block';
+                document.getElementById('surprise').classList.add('visible');
+                // Add falling hearts
+                for (let i = 0; i < 10; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(heart);
+                }
+            }
+        });
 
-  setTimeout(() => {
-    if (heart.parentNode) {
-      heart.remove();
-    }
-  }, 4000);
-}
-
-function startGame() {
-  setInterval(createHeart, 800);
-}
-
-function endGame() {
-  document.querySelector("h1").style.display = "none";
-  gameArea.style.display = "none";
-  document.getElementById("messageBox").style.display = "block";
-}
-
-function playMusic() {
-  document.getElementById("bgMusic").play();
-}
-
-startGame();
-</script>
-
+        function flipCard(card) {
+            card.innerHTML = "Kenangan lucu: Waktu aku lupa ulang tahunmu, tapi kamu masih maafin aku dengan ciuman. Haha!";
+        }
+    </script>
 </body>
 </html>
