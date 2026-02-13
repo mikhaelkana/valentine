@@ -1,63 +1,127 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>For You</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
-            font-family: Arial, sans-serif;
-            text-align: center;
-            color: white;
-        }
+<meta charset="UTF-8">
+<title>Selamat Hari Valentine Biyel ^-^</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+}
 
-        .container {
-            margin-top: 100px;
-        }
+h1 {
+  margin-top: 40px;
+  color: white;
+}
 
-        h1 {
-            font-size: 28px;
-        }
+#gameArea {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+}
 
-        button {
-            padding: 12px 20px;
-            font-size: 16px;
-            border: none;
-            border-radius: 20px;
-            background: white;
-            color: #ff4d6d;
-            cursor: pointer;
-            margin-top: 20px;
-        }
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  animation: float 4s linear infinite;
+}
 
-        #message {
-            display: none;
-            margin-top: 30px;
-            font-size: 18px;
-        }
-    </style>
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-600px); }
+}
+
+#messageBox {
+  display: none;
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4b6e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1e4d;
+}
+</style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Hi, Gabriel</h1>
-    <p>Mika has something for you</p>
-    <button onclick="showMessage()">Click</button>
+<h1>Catch 10 Hearts</h1>
 
-    <div id="message">
-        <p>Aku cuman mau bilang.</p>
-        <p>Aku bersyukur banget punya kamu.</p>
-        <p>Semoga kita bareng terus ya.</p>
-        <p>Selamat hari Valentine sayang.</p>
-    </div>
+<div id="gameArea"></div>
+
+<div id="messageBox">
+  <h2>Happy Valentine 💖</h2>
+  <p>
+    You make my world brighter every day,<br>
+    thank you for being my favorite person. ♡
+  </p>
+  <button onclick="playMusic()">Play Music 🎵</button>
 </div>
 
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-function showMessage() {
-    document.getElementById("message").style.display = "block";
+let score = 0;
+const gameArea = document.getElementById("gameArea");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "80vh";
+
+  heart.onclick = function() {
+    score++;
+    heart.remove();
+    if (score >= 10) {
+      endGame();
+    }
+  };
+
+  gameArea.appendChild(heart);
+
+  setTimeout(() => {
+    if (heart.parentNode) {
+      heart.remove();
+    }
+  }, 4000);
 }
+
+function startGame() {
+  setInterval(createHeart, 800);
+}
+
+function endGame() {
+  document.querySelector("h1").style.display = "none";
+  gameArea.style.display = "none";
+  document.getElementById("messageBox").style.display = "block";
+}
+
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+
+startGame();
 </script>
 
 </body>
